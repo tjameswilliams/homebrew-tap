@@ -2,28 +2,28 @@
 class Homebase < Formula
   desc "Self-hosted passthrough gateway for inference providers"
   homepage "https://github.com/tjameswilliams/ai-homebase"
-  version "0.1.0"
+  version "0.2.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.1.0/homebase-v0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "232452a937909daa1b1d71799019e71c8f2117b1c6c48689551c3cc78cd46f15"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.0/homebase-v0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "4503109353722a2db1703e579fd0de06d179885929fb9534bd98e2f9f3ddb9d0"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.1.0/homebase-v0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "c70a5223f7891722bb368b30c87f4af70b95b68b4d28be1151f8ed931b089e04"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.0/homebase-v0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "d160d6f4cbc85cbc7f871041dda53e05baea73ed739aa7fa26e499d016f73c37"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.1.0/homebase-v0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "892a2ed9d3ca42b82265d185eb8ba258848566814cfb38a399dfb552150c8dc4"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.0/homebase-v0.2.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "7543bc25ff37e4ae7252781659c869a984f54a0c92008c0615e7359646c08322"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.1.0/homebase-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "5aab5bda23cea0f5fa98057a0b6f71b2f7689586f7792eec9be15e8193c94833"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.0/homebase-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "73e305c0b2d95d5ac583a29b6ff60e03f4de0c6cdea908dcc4448771913ac47d"
     end
   end
 
