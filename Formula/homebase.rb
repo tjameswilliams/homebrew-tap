@@ -2,28 +2,28 @@
 class Homebase < Formula
   desc "Self-hosted passthrough gateway for inference providers"
   homepage "https://github.com/tjameswilliams/ai-homebase"
-  version "0.2.1"
+  version "0.3.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.1/homebase-v0.2.1-aarch64-apple-darwin.tar.gz"
-      sha256 "8844d75a5d8da7c6aaa2ef970f4a232dc74f33d1ea0bef5809c081f14503ce71"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.3.0/homebase-v0.3.0-aarch64-apple-darwin.tar.gz"
+      sha256 "7bb968a41caec54f9f773659e82fb6b6e23643016d5feb7296b7011447b0d40e"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.1/homebase-v0.2.1-x86_64-apple-darwin.tar.gz"
-      sha256 "5c1522026a82356547d10bd42459a8b3b77bfe1c095d1d10c30131ee4b4efe6d"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.3.0/homebase-v0.3.0-x86_64-apple-darwin.tar.gz"
+      sha256 "e4979c8373653aa7357307d066f8a1eb282533ae159244d9ec5876125150f235"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.1/homebase-v0.2.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "81df05591b3e54b49fcca054492f7fa08fd40d0d65c891f339fb5ac76bbcca74"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.3.0/homebase-v0.3.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "0ddd472abdc6d406cb03d4bc3c5b1adf3dff94c36385fb32079a9902a15d8b95"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.2.1/homebase-v0.2.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "55d7e074b895278ac5af5cf07300fb3587bbd3e7cd22355c3f285fe6d3e14c73"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.3.0/homebase-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "0a1cb0ebf65ef84946a8d0e726d6ecfa623816d69d0d93cb287c10c5a1e137ac"
     end
   end
 
