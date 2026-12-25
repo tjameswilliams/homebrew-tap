@@ -2,40 +2,61 @@
 class Homebase < Formula
   desc "Self-hosted passthrough gateway for inference providers"
   homepage "https://github.com/tjameswilliams/ai-homebase"
-  version "0.4.0"
+  version "0.5.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.4.0/homebase-v0.4.0-aarch64-apple-darwin.tar.gz"
-      sha256 "b3636287099a5ff19d3cefc584c088abb23d08ea8e48c1c480023b9a90ec3a59"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.5.0/homebase-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "72eb13e62216e9cffb66ee1986fbe09622b1427c97b6eaf3d5baa3c21c5defae"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.4.0/homebase-v0.4.0-x86_64-apple-darwin.tar.gz"
-      sha256 "ee0161d451be1f6e9d8c9fb8b5904ec32aaf56330ab8c5da73c333056b802ef6"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.5.0/homebase-v0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "36f08708a6f43db839ef27ad40ccff04f86851969b3c314f68dbe6b5a150b67e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.4.0/homebase-v0.4.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "c58604688027b353bba6aaa8e75985ffd174cb800886f35b427cccb94740fd97"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.5.0/homebase-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "7e434ecce5051973e7315b14e30f35f80cffae454f061a832d7bee59f3a0836b"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.4.0/homebase-v0.4.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e19b3c84155e9c1622897aebb577f5e91f60b609cadb8f155e0c5622b8ea3c24"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.5.0/homebase-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "aebe1a2b2802650dda96985020dd2b818e4733a5b3b985abb3923f19d70a8659"
     end
   end
 
   def install
     bin.install "homebase"
     doc.install "README.md", "homebase.example.toml"
+    # The desktop window: an app on macOS, with its command beside the
+    # gateway's; a command with a desktop entry on Linux.
+    on_macos do
+      prefix.install "Homebase.app"
+      bin.install_symlink prefix/"Homebase.app/Contents/MacOS/homebase-desktop"
+    end
+    on_linux do
+      bin.install "homebase-desktop"
+      (share/"applications").install "homebase-desktop.desktop"
+      (share/"icons/hicolor/scalable/apps").install "homebase-desktop.svg"
+    end
   end
 
   def caveats
     install_service = "homebase service install                  # starts at login"
+    window = <<~EOS
+      The desktop window:
+        homebase-desktop
+      or as an app, which can be kept in the Dock once it is open:
+        open #{opt_prefix}/Homebase.app
+    EOS
     on_linux do
       install_service = "sudo #{opt_bin}/homebase service install  # starts at boot"
+      window = <<~EOS
+        The desktop window, which needs X11 or Wayland and OpenGL:
+          homebase-desktop
+      EOS
     end
     <<~EOS
       Try it in a terminal:
@@ -46,6 +67,8 @@ class Homebase < Formula
       Run the same command after each upgrade, to restart the gateway on the
       new version.
 
+      #{window.chomp}
+
       Guide: https://github.com/tjameswilliams/ai-homebase#quick-start
     EOS
   end
@@ -54,5 +77,7 @@ class Homebase < Formula
     assert_match version.to_s, shell_output("#{bin}/homebase --version")
     # Needs no running gateway: the launchd job or systemd unit it would install.
     assert_match "serve", shell_output("#{bin}/homebase service print")
+    # Needs no screen: it answers before it opens a window.
+    assert_match version.to_s, shell_output("#{bin}/homebase-desktop --version")
   end
 end
