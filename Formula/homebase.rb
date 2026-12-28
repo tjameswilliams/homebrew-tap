@@ -2,28 +2,28 @@
 class Homebase < Formula
   desc "Self-hosted passthrough gateway for inference providers"
   homepage "https://github.com/tjameswilliams/ai-homebase"
-  version "0.6.0"
+  version "0.7.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.6.0/homebase-v0.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "7d70a25bb57fca05a4cace6256a63c68ee92a67e215b1b4eaa8ac75320498787"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-aarch64-apple-darwin.tar.gz"
+      sha256 "c25a1e1b827192438637bbd330c2f893073fa22ca709a703192bc6bbd81d7ef9"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.6.0/homebase-v0.6.0-x86_64-apple-darwin.tar.gz"
-      sha256 "b4ce7699471aba47ff9e2cd3580c2039c9d743c6193993586ec138ef87a068e2"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-x86_64-apple-darwin.tar.gz"
+      sha256 "e8f547bce3d4de2ea982c1aaa8b044f179634c3f57ca1e4a586a8ab98bd67b4a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.6.0/homebase-v0.6.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e102cdef32b1dbc1f9875ddc9d16935459f170e7f575c56306f607123c66b6ca"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "6b1c31312e679af2f3c1205b369d51945415e83fe1ddbc5903f247410c07eff2"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.6.0/homebase-v0.6.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ea2cfa4b9f247257ed848ce3a29db5e92f98b5125b0f181facc58d8e58d20d42"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ea66929a9fd681aaf4e87f70a7536d9277fd0afd3f3fdcd19efd776cf288af14"
     end
   end
 
