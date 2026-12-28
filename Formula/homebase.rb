@@ -2,28 +2,28 @@
 class Homebase < Formula
   desc "Self-hosted passthrough gateway for inference providers"
   homepage "https://github.com/tjameswilliams/ai-homebase"
-  version "0.7.0"
+  version "0.8.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-aarch64-apple-darwin.tar.gz"
-      sha256 "c25a1e1b827192438637bbd330c2f893073fa22ca709a703192bc6bbd81d7ef9"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.8.0/homebase-v0.8.0-aarch64-apple-darwin.tar.gz"
+      sha256 "29275289ed525ce936d9990a2b6278b5366787dcd0f327b44cbd7dba53dc8be0"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-x86_64-apple-darwin.tar.gz"
-      sha256 "e8f547bce3d4de2ea982c1aaa8b044f179634c3f57ca1e4a586a8ab98bd67b4a"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.8.0/homebase-v0.8.0-x86_64-apple-darwin.tar.gz"
+      sha256 "d486472b314c5d074437ed5f812b849cc99a745095af5edee7d65f8d29949842"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "6b1c31312e679af2f3c1205b369d51945415e83fe1ddbc5903f247410c07eff2"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.8.0/homebase-v0.8.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "86493889c34a851926038ac1f9bfe3c80ef5278ca45acfadad5ced8e95366b81"
     end
     on_intel do
-      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.7.0/homebase-v0.7.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ea66929a9fd681aaf4e87f70a7536d9277fd0afd3f3fdcd19efd776cf288af14"
+      url "https://github.com/tjameswilliams/ai-homebase/releases/download/v0.8.0/homebase-v0.8.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "137165484657fb98ab6e86d4c6590cb909140b442633d0891f71548daf84e7ad"
     end
   end
 
